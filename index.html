@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>সনাতনী যুব সংঘ | প্রিমিয়াম অফিসিয়াল ওয়েবসাইট</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+    
+    <style>
+        :root {
+            --primary: #d35400;
+            --primary-dark: #a04000;
+            --primary-light: #e67e22;
+            --secondary: #f39c12;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --dark: #2c1a0a;
+            --light: #fef7e6;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+            --radius-lg: 20px;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Hind Siliguri', sans-serif; background: var(--light); color: var(--dark); line-height: 1.6; }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+            object-fit: cover;
+        }
+        .logo-text {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+        .nav-link:hover { background: rgba(255,255,255,0.2); }
+        .nav-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1536240474400-b2b87d6e2f6f?w=1920&h=800&fit=crop') center/cover;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-content { max-width: 800px; padding: 2rem; color: white; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(211,84,0,0.4); }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline:hover { background: white; color: var(--primary); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-secondary { background: var(--secondary); color: white; }
+        
+        /* Sections */
+        .section { padding: 5rem 5%; }
+        .section-alt { background: #fff8f0; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .section-title { font-size: 2.5rem; color: var(--primary-dark); margin-bottom: 1rem; }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        .card-icon i { font-size: 2rem; color: white; }
+        .card h3 { margin-bottom: 0.8rem; color: var(--primary-dark); }
+        
+        /* Member Card (with photo) */
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .member-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: 0.3s;
+            text-align: center;
+        }
+        .member-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .member-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+        .member-info { padding: 1.5rem; }
+        .member-info h3 { color: var(--primary-dark); margin-bottom: 0.5rem; }
+        .member-info p { color: var(--gray); margin-bottom: 0.3rem; }
+        .member-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Stats */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 3rem 5%;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 10;
+            border-radius: var(--radius-lg);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+        .stat-item h3 { font-size: 2.5rem; color: white; margin-bottom: 0.5rem; }
+        .stat-item p { color: rgba(255,255,255,0.8); font-weight: 500; }
+        
+        /* Forms */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+        
+        /* Tables */
+        .table-wrapper { overflow-x: auto; background: white; border-radius: var(--radius-lg); padding: 1rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #e9ecef; }
+        th { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: white; }
+        
+        /* Admin Panel */
+        .admin-panel { display: none; background: #f0f2f5; min-height: 100vh; }
+        .admin-header {
+            background: linear-gradient(135deg, var(--dark), #1a0f08);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1.5rem 5% 0;
+            background: #f0f2f5;
+        }
+        .admin-tab {
+            padding: 10px 24px;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .admin-tab.active { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; }
+        .admin-content { padding: 2rem 5%; }
+        .admin-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .admin-card h3 { margin-bottom: 1.5rem; color: var(--primary-dark); border-left: 4px solid var(--primary); padding-left: 1rem; }
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .admin-stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+        .admin-stat-card h4 { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.show { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .modal-body { padding: 1.5rem; }
+        
+        /* Image Preview */
+        .image-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            display: block;
+            border: 3px solid var(--primary);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--dark), #1a0f08);
+            color: rgba(255,255,255,0.7);
+            padding: 3rem 5% 1.5rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .footer-col h4 { color: white; margin-bottom: 1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .footer-col ul li a:hover { color: white; }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Floating Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            border: none;
+        }
+        .floating-btn:hover { transform: scale(1.1); }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--dark);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            z-index: 5000;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+        
+        /* Action Buttons */
+        .action-btn { padding: 5px 12px; border: none; border-radius: 5px; cursor: pointer; margin: 2px; }
+        .action-btn.approve { background: var(--success); color: white; }
+        .action-btn.reject { background: var(--danger); color: white; }
+        .action-btn.delete { background: #c0392b; color: white; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle { display: block; }
+            .nav-menu { display: none; width: 100%; flex-direction: column; }
+            .nav-menu.show { display: flex; }
+            .hero h1 { font-size: 2rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .section-title { font-size: 1.8rem; }
+            .member-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+        }
+        
+        .text-center { text-align: center; }
+        .mt-3 { margin-top: 1rem; }
+        .mt-4 { margin-top: 1.5rem; }
+        .mb-3 { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="https://via.placeholder.com/50?text=SY" alt="Logo" class="logo-img" id="logoImg">
+            <div class="logo-text">সনাতনী যুব সংঘ</div>
+        </div>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        <div class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link">হোম</a>
+            <a href="#about" class="nav-link">পরিচিতি</a>
+            <a href="#programs" class="nav-link">কার্যক্রম</a>
+            <a href="#donation" class="nav-link">অনুদান</a>
+            <a href="#events" class="nav-link">ইভেন্ট</a>
+            <a href="#membership" class="nav-link">সদস্য আবেদন</a>
+            <a href="#members-list" class="nav-link">সদস্য তালিকা</a>
+            <a href="#finance" class="nav-link">আয়-ব্যয়</a>
+            <button class="nav-btn" id="adminLoginBtn"><i class="fas fa-user-shield"></i> অ্যাডমিন</button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+    <div class="hero-content" data-aos="fade-up">
+        <h1>🙏 সনাতনী যুব সংঘ 🙏</h1>
+        <p>ধর্ম, সংস্কৃতি ও মানবতার সেবায় নিবেদিত একটি যুব সংগঠন</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" id="heroDonateBtn"><i class="fas fa-heart"></i> অনুদান দিন</button>
+            <a href="#membership" class="btn btn-outline"><i class="fas fa-user-plus"></i> সদস্য হোন</a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item"><h3 id="statMembers">০</h3><p>সদস্য</p></div>
+        <div class="stat-item"><h3 id="statDonations">৳ ০</h3><p>মোট অনুদান</p></div>
+        <div class="stat-item"><h3 id="statEvents">০</h3><p>ইভেন্ট</p></div>
+        <div class="stat-item"><h3 id="statBeneficiaries">১৫০০+</h3><p>উপকারভোগী</p></div>
+    </div>
+</div>
+
+<!-- About -->
+<section id="about" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-circle-info"></i> পরিচিতি</span>
+            <h2 class="section-title">আমাদের সম্পর্কে</h2>
+        </div>
+        <div class="grid">
+            <div class="card"><div class="card-icon"><i class="fas fa-landmark"></i></div><h3>ঐতিহ্যের ধারক</h3><p>সনাতন ধর্ম, পূজা, ভজন ও গীতা পাঠের মাধ্যমে মূল্যবোধ সংরক্ষণ ও প্রসার।</p></div>
+            <div class="card"><div class="card-icon"><i class="fas fa-hands-helping"></i></div><h3>মানবসেবা</h3><p>রক্তদান, স্বাস্থ্য ক্যাম্প, খাদ্য বিতরণ ও জনকল্যাণমূলক কার্যক্রম।</p></div>
+            <div class="card"><div class="card-icon"><i class="fas fa-people-group"></i></div><h3>যুব নেতৃত্ব</h3><p>যুবসমাজকে দায়িত্বশীল ও সাংগঠনিক নেতৃত্বে গড়ে তোলা আমাদের লক্ষ্য।</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Programs -->
+<section id="programs" class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-bolt"></i> কার্যক্রম</span>
+            <h2 class="section-title">আমাদের কার্যক্রম</h2>
+        </div>
+        <div class="grid">
+            <div class="card"><div class="card-icon"><i class="fas fa-praying-hands"></i></div><h3>ধর্মীয়</h3><p>দৈনিক আরতি, ভজন, গীতা পাঠ, পূজা, জন্মাষ্টমী, শিবরাত্রি, দুর্গোৎসব।</p></div>
+            <div class="card"><div class="card-icon"><i class="fas fa-heartbeat"></i></div><h3>সামাজিক সেবা</h3><p>রক্তদান, স্বাস্থ্য ক্যাম্প, জরুরি ত্রাণ, দরিদ্র সহায়তা।</p></div>
+            <div class="card"><div class="card-icon"><i class="fas fa-music"></i></div><h3>সাংস্কৃতিক</h3><p>ভজন প্রতিযোগিতা, আলোচনা সভা, শিশু-কিশোর সাংস্কৃতিক চর্চা।</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Donation -->
+<section id="donation" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-hand-holding-dollar"></i> অনুদান</span>
+            <h2 class="section-title">অনুদান করুন</h2>
+        </div>
+        <div style="max-width: 500px; margin: 0 auto; background: white; padding: 2rem; border-radius: 20px; text-align: center;">
+            <i class="fas fa-mobile-alt" style="font-size: 3rem; color: var(--primary);"></i>
+            <h3 style="margin: 1rem 0;">বিকাশ / নগদ / রকেট</h3>
+            <p style="font-size: 1.3rem; font-weight: bold; color: var(--primary);">019XXXXXXXXX</p>
+            <button class="btn btn-primary" id="donationRequestBtn" style="margin-top: 1rem;">অনুদান অনুরোধ জমা দিন</button>
+        </div>
+    </div>
+</section>
+
+<!-- Events -->
+<section id="events" class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-calendar-alt"></i> ইভেন্ট</span>
+            <h2 class="section-title">ইভেন্ট ক্যালেন্ডার</h2>
+        </div>
+        <div id="eventsContainer" class="grid"></div>
+    </div>
+</section>
+
+<!-- Membership Form -->
+<section id="membership" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-user-plus"></i> সদস্যপদ</span>
+            <h2 class="section-title">সদস্য আবেদন</h2>
+        </div>
+        <div class="form-container">
+            <form id="membershipForm">
+                <div class="form-group"><input type="text" id="memName" class="form-control" placeholder="পূর্ণ নাম" required></div>
+                <div class="form-group"><input type="tel" id="memMobile" class="form-control" placeholder="মোবাইল নম্বর" required></div>
+                <div class="form-group"><input type="email" id="memEmail" class="form-control" placeholder="ইমেইল" required></div>
+                <div class="form-group"><input type="text" id="memAddress" class="form-control" placeholder="ঠিকানা"></div>
+                <div class="form-group">
+                    <select id="memInterest" class="form-control">
+                        <option value="">আগ্রহের ক্ষেত্র নির্বাচন করুন</option>
+                        <option>ধর্মীয় কার্যক্রম</option>
+                        <option>সামাজিক সেবা</option>
+                        <option>সাংস্কৃতিক অনুষ্ঠান</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>প্রোফাইল ছবি URL (ঐচ্ছিক)</label>
+                    <input type="url" id="memPhoto" class="form-control" placeholder="https://example.com/photo.jpg">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">আবেদন জমা দিন</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Members List (Public with Photos) -->
+<section id="members-list" class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-users"></i> সদস্য তালিকা</span>
+            <h2 class="section-title">আমাদের সদস্যবৃন্দ</h2>
+            <p>আমাদের সংগঠনের সম্মানিত সদস্যগণ</p>
+        </div>
+        <div id="publicMembersList" class="member-grid"></div>
+    </div>
+</section>
+
+<!-- Finance -->
+<section id="finance" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-chart-line"></i> স্বচ্ছতা</span>
+            <h2 class="section-title">আয়-ব্যয় ড্যাশবোর্ড</h2>
+        </div>
+        <div class="admin-stats" style="margin-bottom: 2rem;">
+            <div class="admin-stat-card"><h4 id="totalIncome">৳ ০</h4><p>মোট আয়</p></div>
+            <div class="admin-stat-card"><h4 id="totalExpense">৳ ০</h4><p>মোট ব্যয়</p></div>
+            <div class="admin-stat-card"><h4 id="balance">৳ ০</h4><p>বর্তমান ব্যালেন্স</p></div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>তারিখ</th><th>বিবরণ</th><th>আয়</th><th>ব্যয়</th></tr></thead>
+                <tbody id="financeTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-phone-alt"></i> যোগাযোগ</span>
+            <h2 class="section-title">যোগাযোগ করুন</h2>
+        </div>
+        <div class="form-container">
+            <form id="contactForm">
+                <div class="form-group"><input type="text" id="contactName" class="form-control" placeholder="আপনার নাম" required></div>
+                <div class="form-group"><input type="email" id="contactEmail" class="form-control" placeholder="ইমেইল" required></div>
+                <div class="form-group"><textarea id="contactMsg" class="form-control" rows="4" placeholder="আপনার বার্তা" required></textarea></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">পাঠান</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col"><h4>সনাতনী যুব সংঘ</h4><p>ধর্ম, সংস্কৃতি, মানবতা ও যুব নেতৃত্বের সমন্বয়ে গড়ে ওঠা একটি আধুনিক সংগঠন।</p></div>
+        <div class="footer-col"><h4>দ্রুত লিংক</h4><ul><li><a href="#about">আমাদের সম্পর্কে</a></li><li><a href="#donation">অনুদান</a></li><li><a href="#membership">সদস্য হোন</a></li></ul></div>
+        <div class="footer-col"><h4>যোগাযোগ</h4><p id="footerPhone">+880 1XXX XXXXXX</p><p id="footerEmail">info@sanatani.org</p></div>
+    </div>
+    <div class="copyright"><p>© ২০২৫ সনাতনী যুব সংঘ | Developed by Parvez Ahmed</p></div>
+</footer>
+
+<!-- Floating Button -->
+<button class="floating-btn" id="floatingDonateBtn"><i class="fas fa-heart"></i></button>
+
+<!-- Donation Modal -->
+<div id="donationModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h3>অনুদান অনুরোধ</h3><button class="modal-close" id="closeDonationModal">&times;</button></div>
+        <div class="modal-body">
+            <form id="donationForm">
+                <div class="form-group"><input type="text" id="donorName" class="form-control" placeholder="আপনার নাম" required></div>
+                <div class="form-group"><input type="number" id="donorAmount" class="form-control" placeholder="পরিমাণ (টাকা)" required></div>
+                <div class="form-group"><input type="text" id="donorMobile" class="form-control" placeholder="মোবাইল নম্বর" required></div>
+                <div class="form-group"><select id="donorMethod" class="form-control"><option>bKash</option><option>Nagad</option><option>Rocket</option></select></div>
+                <div class="form-group"><input type="text" id="donorTxnId" class="form-control" placeholder="লেনদেন আইডি (ঐচ্ছিক)"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">অনুরোধ জমা দিন</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Manual Donation Modal (Admin) -->
+<div id="manualDonationModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h3><i class="fas fa-hand-holding-usd"></i> ম্যানুয়ালি ডোনেশন এন্ট্রি</h3><button class="modal-close" id="closeManualModal">&times;</button></div>
+        <div class="modal-body">
+            <form id="manualDonationForm">
+                <div class="form-group"><input type="text" id="manualName" class="form-control" placeholder="দাতার নাম" required></div>
+                <div class="form-group"><input type="number" id="manualAmount" class="form-control" placeholder="পরিমাণ (টাকা)" required></div>
+                <div class="form-group"><input type="text" id="manualMobile" class="form-control" placeholder="মোবাইল নম্বর" required></div>
+                <div class="form-group"><select id="manualMethod" class="form-control"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Cash</option><option>Bank</option></select></div>
+                <div class="form-group"><input type="text" id="manualRef" class="form-control" placeholder="রেফারেন্স (ঐচ্ছিক)"></div>
+                <button type="submit" class="btn btn-success" style="width: 100%;"><i class="fas fa-save"></i> ডোনেশন সংরক্ষণ করুন</button>
+            </form>
+            <p class="text-center mt-3" style="color: var(--gray); font-size: 0.8rem;">ডোনেশন এপ্রুভড স্ট্যাটাসে সংরক্ষিত হবে এবং স্বয়ংক্রিয়ভাবে আয়ের তালিকায় যুক্ত হবে</p>
+        </div>
+    </div>
+</div>
+
+<!-- Manual Member Add Modal (Admin) -->
+<div id="manualMemberModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h3><i class="fas fa-user-plus"></i> ম্যানুয়ালি সদস্য এন্ট্রি</h3><button class="modal-close" id="closeMemberModal">&times;</button></div>
+        <div class="modal-body">
+            <form id="manualMemberForm">
+                <div class="form-group"><input type="text" id="manualMemName" class="form-control" placeholder="পূর্ণ নাম" required></div>
+                <div class="form-group"><input type="tel" id="manualMemMobile" class="form-control" placeholder="মোবাইল নম্বর" required></div>
+                <div class="form-group"><input type="email" id="manualMemEmail" class="form-control" placeholder="ইমেইল" required></div>
+                <div class="form-group"><input type="text" id="manualMemAddress" class="form-control" placeholder="ঠিকানা"></div>
+                <div class="form-group">
+                    <select id="manualMemInterest" class="form-control">
+                        <option value="">আগ্রহের ক্ষেত্র নির্বাচন করুন</option>
+                        <option>ধর্মীয় কার্যক্রম</option>
+                        <option>সামাজিক সেবা</option>
+                        <option>সাংস্কৃতিক অনুষ্ঠান</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>প্রোফাইল ছবি URL (ঐচ্ছিক)</label>
+                    <input type="url" id="manualMemPhoto" class="form-control" placeholder="https://example.com/photo.jpg">
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;"><i class="fas fa-save"></i> সদস্য সংরক্ষণ করুন</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div id="adminLoginModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h3>অ্যাডমিন লগইন</h3><button class="modal-close" id="closeAdminModal">&times;</button></div>
+        <div class="modal-body">
+            <form id="adminLoginForm">
+                <div class="form-group"><input type="email" id="adminEmail" class="form-control" placeholder="ইমেইল" required></div>
+                <div class="form-group"><input type="password" id="adminPassword" class="form-control" placeholder="পাসওয়ার্ড" required></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">লগইন করুন</button>
+                <div id="loginError" style="color: red; margin-top: 1rem; text-align: center;"></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel" class="admin-panel">
+    <div class="admin-header">
+        <h2><i class="fas fa-user-shield"></i> অ্যাডমিন কন্ট্রোল প্যানেল</h2>
+        <button class="btn btn-danger" id="logoutBtn">লগআউট</button>
+    </div>
+    <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="dashboard">ড্যাশবোর্ড</button>
+        <button class="admin-tab" data-tab="pending">পেন্ডিং ডোনেশন</button>
+        <button class="admin-tab" data-tab="approved">এপ্রুভড ডোনেশন</button>
+        <button class="admin-tab" data-tab="members">সদস্য তালিকা</button>
+        <button class="admin-tab" data-tab="finance">আয়-ব্যয় এন্ট্রি</button>
+        <button class="admin-tab" data-tab="events">ইভেন্ট ম্যানেজ</button>
+        <button class="admin-tab" data-tab="settings">সাইট সেটিংস</button>
+    </div>
+    <div class="admin-content">
+        <!-- Dashboard -->
+        <div id="dashboardTab" class="admin-tab-content active">
+            <div class="admin-stats">
+                <div class="admin-stat-card"><h4 id="adminTotalMembers">০</h4><p>মোট সদস্য</p></div>
+                <div class="admin-stat-card"><h4 id="adminTotalDonations">৳ ০</h4><p>মোট অনুদান</p></div>
+                <div class="admin-stat-card"><h4 id="adminPendingCount">০</h4><p>পেন্ডিং ডোনেশন</p></div>
+                <div class="admin-stat-card"><h4 id="adminTotalEvents">০</h4><p>মোট ইভেন্ট</p></div>
+            </div>
+            <div class="admin-card">
+                <h3><i class="fas fa-plus-circle"></i> দ্রুত অ্যাকশন</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-success" id="openManualDonationBtn"><i class="fas fa-hand-holding-usd"></i> ম্যানুয়াল ডোনেশন</button>
+                    <button class="btn btn-secondary" id="openManualMemberBtn"><i class="fas fa-user-plus"></i> ম্যানুয়াল সদস্য এন্ট্রি</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pending Donations -->
+        <div id="pendingTab" class="admin-tab-content">
+            <div class="admin-card"><h3>পেন্ডিং ডোনেশন</h3><div id="pendingDonationsList" class="table-wrapper"></div></div>
+        </div>
+        
+        <!-- Approved Donations -->
+        <div id="approvedTab" class="admin-tab-content">
+            <div class="admin-card"><h3>এপ্রুভড ডোনেশন</h3><div id="approvedDonationsList" class="table-wrapper"></div></div>
+        </div>
+        
+        <!-- Members -->
+        <div id="membersTab" class="admin-tab-content">
+            <div class="admin-card">
+                <h3>সদস্য তালিকা</h3>
+                <button class="btn btn-secondary" id="openManualMemberBtn2" style="margin-bottom: 1rem;"><i class="fas fa-user-plus"></i> ম্যানুয়ালি সদস্য যোগ করুন</button>
+                <div id="membersList" class="table-wrapper"></div>
+            </div>
+        </div>
+        
+        <!-- Finance -->
+        <div id="financeTab" class="admin-tab-content">
+            <div class="admin-card">
+                <h3>আয়-ব্যয় এন্ট্রি</h3>
+                <form id="adminFinanceForm" style="max-width: 500px; margin-bottom: 2rem;">
+                    <div class="form-group"><input type="date" id="finDate" class="form-control" required></div>
+                    <div class="form-group"><input type="text" id="finDesc" class="form-control" placeholder="বিবরণ" required></div>
+                    <div class="form-group"><input type="number" id="finIncome" class="form-control" placeholder="আয়" value="0"></div>
+                    <div class="form-group"><input type="number" id="finExpense" class="form-control" placeholder="ব্যয়" value="0"></div>
+                    <button type="submit" class="btn btn-primary">যোগ করুন</button>
+                </form>
+                <h3>আয়-ব্যয় রেকর্ড</h3>
+                <div id="financeRecordsList" class="table-wrapper"></div>
+            </div>
+        </div>
+        
+        <!-- Events -->
+        <div id="eventsTab" class="admin-tab-content">
+            <div class="admin-card">
+                <h3>নতুন ইভেন্ট যোগ করুন</h3>
+                <form id="adminEventForm" style="max-width: 500px; margin-bottom: 2rem;">
+                    <div class="form-group"><input type="text" id="eventTitle" class="form-control" placeholder="ইভেন্টের নাম" required></div>
+                    <div class="form-group"><input type="date" id="eventDate" class="form-control" required></div>
+                    <div class="form-group"><textarea id="eventDesc" class="form-control" rows="3" placeholder="বিবরণ"></textarea></div>
+                    <button type="submit" class="btn btn-primary">ইভেন্ট যোগ করুন</button>
+                </form>
+                <h3>ইভেন্ট তালিকা</h3>
+                <div id="eventsListAdmin" class="table-wrapper"></div>
+            </div>
+        </div>
+        
+        <!-- Settings -->
+        <div id="settingsTab" class="admin-tab-content">
+            <div class="admin-card">
+                <h3>সাইট সেটিংস</h3>
+                <form id="siteSettingsForm" style="max-width: 500px;">
+                    <div class="form-group"><input type="url" id="siteLogo" class="form-control" placeholder="লোগো URL"></div>
+                    <div class="form-group"><input type="text" id="sitePhone" class="form-control" placeholder="ফোন নম্বর"></div>
+                    <div class="form-group"><input type="email" id="siteEmail" class="form-control" placeholder="ইমেইল"></div>
+                    <div class="form-group"><input type="text" id="siteAddress" class="form-control" placeholder="ঠিকানা"></div>
+                    <button type="submit" class="btn btn-primary">সেটিংস সেভ করুন</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+    
+    // Firebase Config
+    const firebaseConfig = {
+        apiKey: "AIzaSyCjdiDcvYNFo5QsVuFnMt24_7on29KAiCg",
+        authDomain: "puja-e5b49.firebaseapp.com",
+        databaseURL: "https://puja-e5b49-default-rtdb.firebaseio.com",
+        projectId: "puja-e5b49",
+        storageBucket: "puja-e5b49.firebasestorage.app",
+        messagingSenderId: "128425577061",
+        appId: "1:128425577061:web:4e042bc4f7a499a302948c"
+    };
+    
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+    
+    function showToast(msg, type = 'success') {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.className = `toast ${type}`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+    
+    // ========== ADD INCOME FROM DONATION ==========
+    async function addIncomeFromDonation(donationData) {
+        const today = new Date().toISOString().split('T')[0];
+        await db.collection('finance').add({
+            date: today,
+            desc: `অনুদান প্রাপ্তি - ${donationData.name} (${donationData.method})`,
+            income: donationData.amount,
+            expense: 0,
+            donationId: donationData.id,
+            timestamp: new Date()
+        });
+    }
+    
+    // ========== PUBLIC FUNCTIONS ==========
+    async function loadPublicStats() {
+        const members = await db.collection('members').get();
+        document.getElementById('statMembers').innerText = members.size;
+        document.getElementById('adminTotalMembers').innerText = members.size;
+        
+        const allDonations = await db.collection('donations').where('status', '==', 'approved').get();
+        let total = 0;
+        allDonations.forEach(d => total += d.data().amount || 0);
+        document.getElementById('statDonations').innerHTML = `৳ ${total.toLocaleString()}`;
+        document.getElementById('adminTotalDonations').innerHTML = `৳ ${total.toLocaleString()}`;
+        
+        const events = await db.collection('events').get();
+        document.getElementById('statEvents').innerText = events.size;
+        document.getElementById('adminTotalEvents').innerText = events.size;
+    }
+    
+    async function loadPublicMembers() {
+        const snapshot = await db.collection('members').orderBy('timestamp', 'desc').get();
+        const container = document.getElementById('publicMembersList');
+        if (!container) return;
+        if (snapshot.empty) { container.innerHTML = '<div class="text-center">কোনো সদস্য নেই</div>'; return; }
+        let html = '';
+        snapshot.forEach(doc => {
+            const d = doc.data();
+            const photoUrl = d.photo || 'https://via.placeholder.com/250?text=Member';
+            html += `
+                <div class="member-card">
+                    <img src="${photoUrl}" alt="${d.name}" class="member-photo" onerror="this.src='https://via.placeholder.com/250?text=Member'">
+                    <div class="member-info">
+                        <h3>${d.name}</h3>
+                        <p><i class="fas fa-phone"></i> ${d.mobile}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${d.address || 'নেই'}</p>
+                        <span class="member-badge">${d.interest || 'সদস্য'}</span>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+    
+    async function loadEvents() {
+        const snapshot = await db.collection('events').orderBy('date', 'asc').get();
+        const container = document.getElementById('eventsContainer');
+        if (!container) return;
+        if (snapshot.empty) { container.innerHTML = '<div class="text-center">কোনো ইভেন্ট নেই</div>'; return; }
+        let html = '';
+        snapshot.forEach(doc => {
+            const e = doc.data();
+            html += `<div class="card"><div class="card-icon"><i class="fas fa-calendar-alt"></i></div><h3>${e.title}</h3><p><strong>${e.date}</strong></p><p>${e.desc?.substring(0, 100)}</p></div>`;
+        });
+        container.innerHTML = html;
+    }
+    
+    async function loadFinance() {
+        const snapshot = await db.collection('finance').orderBy('date', 'desc').get();
+        let totalIncome = 0, totalExpense = 0, html = '';
+        snapshot.forEach(doc => {
+            const d = doc.data();
+            totalIncome += d.income || 0;
+            totalExpense += d.expense || 0;
+            html += `<tr><td>${d.date}</td><td>${d.desc}</td><td>${(d.income || 0).toLocaleString()} ৳</td><td>${(d.expense || 0).toLocaleString()} ৳</td></tr>`;
+        });
+        document.getElementById('financeTableBody').innerHTML = html;
+        document.getElementById('totalIncome').innerHTML = `৳ ${totalIncome.toLocaleString()}`;
+        document.getElementById('totalExpense').innerHTML = `৳ ${totalExpense.toLocaleString()}`;
+        document.getElementById('balance').innerHTML = `৳ ${(totalIncome - totalExpense).toLocaleString()}`;
+    }
+    
+    // ========== PUBLIC FORMS ==========
+    document.getElementById('membershipForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await db.collection('members').add({
+            name: document.getElementById('memName').value,
+            mobile: document.getElementById('memMobile').value,
+            email: document.getElementById('memEmail').value,
+            address: document.getElementById('memAddress').value,
+            interest: document.getElementById('memInterest').value,
+            photo: document.getElementById('memPhoto').value || null,
+            timestamp: new Date()
+        });
+        showToast('আবেদন জমা হয়েছে! ধন্যবাদ।', 'success');
+        e.target.reset();
+        loadPublicStats();
+        loadPublicMembers();
+    });
+    
+    document.getElementById('donationForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await db.collection('donations').add({
+            name: document.getElementById('donorName').value,
+            amount: Number(document.getElementById('donorAmount').value),
+            mobile: document.getElementById('donorMobile').value,
+            method: document.getElementById('donorMethod').value,
+            txnId: document.getElementById('donorTxnId').value,
+            status: 'pending',
+            timestamp: new Date()
+        });
+        showToast('অনুদান অনুরোধ জমা হয়েছে!', 'success');
+        document.getElementById('donationModal').classList.remove('show');
+        e.target.reset();
+    });
+    
+    document.getElementById('contactForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await db.collection('contacts').add({
+            name: document.getElementById('contactName').value,
+            email: document.getElementById('contactEmail').value,
+            message: document.getElementById('contactMsg').value,
+            timestamp: new Date()
+        });
+        showToast('বার্তা পাঠানো হয়েছে!', 'success');
+        e.target.reset();
+    });
+    
+    // ========== MANUAL DONATION (Auto adds to income) ==========
+    document.getElementById('manualDonationForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const donationData = {
+            name: document.getElementById('manualName').value,
+            amount: Number(document.getElementById('manualAmount').value),
+            mobile: document.getElementById('manualMobile').value,
+            method: document.getElementById('manualMethod').value,
+            ref: document.getElementById('manualRef').value,
+            status: 'approved',
+            timestamp: new Date(),
+            isManual: true
+        };
+        const docRef = await db.collection('donations').add(donationData);
+        // Add to finance automatically
+        await addIncomeFromDonation({ ...donationData, id: docRef.id });
+        showToast('ডোনেশন যুক্ত হয়েছে এবং আয়ের তালিকায় যোগ হয়েছে!', 'success');
+        document.getElementById('manualDonationModal').classList.remove('show');
+        e.target.reset();
+        loadAdminApproved();
+        loadAdminPending();
+        loadPublicStats();
+        loadFinance();
+    });
+    
+    // ========== MANUAL MEMBER ADD ==========
+    document.getElementById('manualMemberForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await db.collection('members').add({
+            name: document.getElementById('manualMemName').value,
+            mobile: document.getElementById('manualMemMobile').value,
+            email: document.getElementById('manualMemEmail').value,
+            address: document.getElementById('manualMemAddress').value,
+            interest: document.getElementById('manualMemInterest').value,
+            photo: document.getElementById('manualMemPhoto').value || null,
+            timestamp: new Date()
+        });
+        showToast('সদস্য সফলভাবে যুক্ত হয়েছে!', 'success');
+        document.getElementById('manualMemberModal').classList.remove('show');
+        e.target.reset();
+        loadAdminMembers();
+        loadPublicMembers();
+        loadPublicStats();
+    });
+    
+    // ========== ADMIN FUNCTIONS ==========
+    async function loadAdminPending() {
+        const snapshot = await db.collection('donations').where('status', '==', 'pending').get();
+        const pending = [];
+        snapshot.forEach(doc => pending.push({ id: doc.id, ...doc.data() }));
+        pending.sort((a, b) => (b.timestamp?.toDate() || 0) - (a.timestamp?.toDate() || 0));
+        const container = document.getElementById('pendingDonationsList');
+        if (!container) return;
+        if (pending.length === 0) { container.innerHTML = '<p class="text-center">কোনো পেন্ডিং ডোনেশন নেই</p>'; return; }
+        let html = '<table><thead><tr><th>নাম</th><th>পরিমাণ</th><th>মোবাইল</th><th>মেথড</th><th>অ্যাকশন</th></tr></thead><tbody>';
+        pending.forEach(d => {
+            html += `<tr><td>${d.name}</td><td>${d.amount} ৳</td><td>${d.mobile}</td><td>${d.method}</td>
+                    <td><button class="action-btn approve" onclick="approveDonation('${d.id}', ${d.amount}, '${d.name}', '${d.method}')">✅ Approve</button>
+                    <button class="action-btn reject" onclick="rejectDonation('${d.id}')">❌ Reject</button></td></tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+        document.getElementById('adminPendingCount').innerText = pending.length;
+    }
+    
+    async function loadAdminApproved() {
+        const snapshot = await db.collection('donations').where('status', '==', 'approved').get();
+        const approved = [];
+        snapshot.forEach(doc => approved.push({ id: doc.id, ...doc.data() }));
+        approved.sort((a, b) => (b.timestamp?.toDate() || 0) - (a.timestamp?.toDate() || 0));
+        const container = document.getElementById('approvedDonationsList');
+        if (!container) return;
+        if (approved.length === 0) { container.innerHTML = '<p class="text-center">কোনো এপ্রুভড ডোনেশন নেই</p>'; return; }
+        let html = '<table><thead><tr><th>নাম</th><th>পরিমাণ</th><th>মোবাইল</th><th>মেথড</th><th>তারিখ</th><th>অ্যাকশন</th></tr></thead><tbody>';
+        approved.forEach(d => {
+            html += `<tr><td>${d.name}</td><td>${d.amount} ৳</td><td>${d.mobile}</td><td>${d.method}</td>
+                    <td>${d.timestamp?.toDate() ? new Date(d.timestamp.toDate()).toLocaleDateString() : '-'}</td>
+                    <td><button class="action-btn delete" onclick="deleteDonation('${d.id}')">🗑️ Delete</button></td></tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+    
+    async function loadAdminMembers() {
+        const snapshot = await db.collection('members').orderBy('timestamp', 'desc').get();
+        const container = document.getElementById('membersList');
+        if (!container) return;
+        if (snapshot.empty) { container.innerHTML = '<p class="text-center">কোনো সদস্য নেই</p>'; return; }
+        let html = '<td><thead><tr><th>ছবি</th><th>নাম</th><th>মোবাইল</th><th>ইমেইল</th><th>ঠিকানা</th><th>আগ্রহ</th><th>অ্যাকশন</th></tr></thead><tbody>';
+        snapshot.forEach(doc => {
+            const d = doc.data();
+            const photoUrl = d.photo || 'https://via.placeholder.com/50?text=Photo';
+            html += `<tr>
+                        <td><img src="${photoUrl}" width="40" height="40" style="border-radius: 50%; object-fit: cover;"></td>
+                        <td>${d.name}</td>
+                        <td>${d.mobile}</td>
+                        <td>${d.email}</td>
+                        <td>${d.address || '-'}</td>
+                        <td>${d.interest || '-'}</td>
+                        <td><button class="action-btn delete" onclick="deleteMember('${doc.id}')">🗑️ Delete</button></td>
+                    </tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+    
+    async function loadAdminFinance() {
+        const snapshot = await db.collection('finance').orderBy('date', 'desc').get();
+        const container = document.getElementById('financeRecordsList');
+        if (!container) return;
+        let html = '</table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th>আয়</th><th>ব্যয়</th><th>অ্যাকশন</th></tr></thead><tbody>';
+        snapshot.forEach(doc => {
+            const d = doc.data();
+            html += `<tr><td>${d.date}</td><td>${d.desc}</td><td>${(d.income || 0).toLocaleString()} ৳</td>
+                    <td>${(d.expense || 0).toLocaleString()} ৳</td>
+                    <td><button class="action-btn delete" onclick="deleteFinance('${doc.id}')">🗑️ Delete</button></td></tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+    
+    async function loadAdminEvents() {
+        const snapshot = await db.collection('events').orderBy('date', 'asc').get();
+        const container = document.getElementById('eventsListAdmin');
+        if (!container) return;
+        if (snapshot.empty) { container.innerHTML = '<p class="text-center">কোনো ইভেন্ট নেই</p>'; return; }
+        let html = '<tr><thead><tr><th>শিরোনাম</th><th>তারিখ</th><th>বিবরণ</th><th>অ্যাকশন</th></tr></thead><tbody>';
+        snapshot.forEach(doc => {
+            const e = doc.data();
+            html += `<tr><td>${e.title}</td><td>${e.date}</td><td>${e.desc?.substring(0, 50)}...</td>
+                    <td><button class="action-btn delete" onclick="deleteEvent('${doc.id}')">🗑️ Delete</button></td></tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+    
+    // Admin Actions with Auto Income Addition
+    window.approveDonation = async (id, amount, name, method) => {
+        await db.collection('donations').doc(id).update({ status: 'approved' });
+        // Add to finance automatically
+        const today = new Date().toISOString().split('T')[0];
+        await db.collection('finance').add({
+            date: today,
+            desc: `অনুদান প্রাপ্তি - ${name} (${method})`,
+            income: amount,
+            expense: 0,
+            donationId: id,
+            timestamp: new Date()
+        });
+        loadAdminPending();
+        loadAdminApproved();
+        loadPublicStats();
+        loadFinance();
+        showToast('ডোনেশন এপ্রুভ করা হয়েছে এবং আয়ের তালিকায় যুক্ত হয়েছে', 'success');
+    };
+    
+    window.rejectDonation = async (id) => {
+        await db.collection('donations').doc(id).delete();
+        loadAdminPending();
+        loadPublicStats();
+        showToast('ডোনেশন রিজেক্ট করা হয়েছে', 'success');
+    };
+    
+    window.deleteDonation = async (id) => {
+        if (confirm('ডিলিট করুন?')) {
+            await db.collection('donations').doc(id).delete();
+            loadAdminApproved();
+            loadPublicStats();
+            showToast('ডিলিট করা হয়েছে', 'success');
+        }
+    };
+    
+    window.deleteMember = async (id) => {
+        if (confirm('এই সদস্য ডিলিট করুন?')) {
+            await db.collection('members').doc(id).delete();
+            loadAdminMembers();
+            loadPublicMembers();
+            loadPublicStats();
+            showToast('সদস্য ডিলিট করা হয়েছে', 'success');
+        }
+    };
+    
+    window.deleteFinance = async (id) => {
+        if (confirm('আয়-ব্যয় রেকর্ড ডিলিট করুন?')) {
+            await db.collection('finance').doc(id).delete();
+            loadAdminFinance();
+            loadFinance();
+            showToast('ডিলিট করা হয়েছে', 'success');
+        }
+    };
+    
+    window.deleteEvent = async (id) => {
+        if (confirm('ইভেন্ট ডিলিট করুন?')) {
+            await db.collection('events').doc(id).delete();
+            loadAdminEvents();
+            loadEvents();
+            loadPublicStats();
+            showToast('ইভেন্ট ডিলিট করা হয়েছে', 'success');
+        }
+    };
+    
+    // Admin Forms
+    document.getElementById('adminFinanceForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await db.collection('finance').add({
+            date: document.getElementById('finDate').value,
+            desc: document.getElementById('finDesc').value,
+            income: Number(document.getElementById('finIncome').value) || 0,
+            expense: Number(document.getElementById('finExpense').value) || 0
+        });
+        showToast('আয়-ব্যয় যোগ হয়েছে', 'success');
+        e.target.reset();
+        loadAdminFinance();
+        loadFinance();
+    });
+    
+    document.getElementById('adminEventForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await db.collection('events').add({
+            title: document.getElementById('eventTitle').value,
+            date: document.getElementById('eventDate').value,
+            desc: document.getElementById('eventDesc').value
+        });
+        showToast('ইভেন্ট যোগ হয়েছে', 'success');
+        e.target.reset();
+        loadAdminEvents();
+        loadEvents();
+        loadPublicStats();
+    });
+    
+    document.getElementById('siteSettingsForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await db.collection('settings').doc('site').set({
+            logo: document.getElementById('siteLogo').value,
+            phone: document.getElementById('sitePhone').value,
+            email: document.getElementById('siteEmail').value,
+            address: document.getElementById('siteAddress').value
+        });
+        showToast('সেটিংস সেভ হয়েছে', 'success');
+        loadSettings();
+    });
+    
+    async function loadSettings() {
+        const doc = await db.collection('settings').doc('site').get();
+        if (doc.exists) {
+            const s = doc.data();
+            if (s.logo) document.getElementById('logoImg').src = s.logo;
+            if (s.phone) document.getElementById('footerPhone').innerText = s.phone;
+            if (s.email) document.getElementById('footerEmail').innerText = s.email;
+            if (document.getElementById('siteLogo')) document.getElementById('siteLogo').value = s.logo || '';
+            if (document.getElementById('sitePhone')) document.getElementById('sitePhone').value = s.phone || '';
+            if (document.getElementById('siteEmail')) document.getElementById('siteEmail').value = s.email || '';
+            if (document.getElementById('siteAddress')) document.getElementById('siteAddress').value = s.address || '';
+        }
+    }
+    
+    // ========== AUTHENTICATION ==========
+    document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('adminEmail').value;
+        const password = document.getElementById('adminPassword').value;
+        try {
+            await auth.signInWithEmailAndPassword(email, password);
+            document.getElementById('adminLoginModal').classList.remove('show');
+            document.getElementById('adminPanel').style.display = 'block';
+            document.querySelector('.navbar').style.display = 'none';
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.querySelector('.stats-section').style.display = 'none';
+            document.querySelector('.footer').style.display = 'none';
+            document.querySelector('.floating-btn').style.display = 'none';
+            loadAdminPending();
+            loadAdminApproved();
+            loadAdminMembers();
+            loadAdminFinance();
+            loadAdminEvents();
+            showToast('লগইন সফল!', 'success');
+        } catch(err) {
+            document.getElementById('loginError').innerText = err.message;
+        }
+    });
+    
+    document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+        await auth.signOut();
+        document.getElementById('adminPanel').style.display = 'none';
+        document.querySelector('.navbar').style.display = 'flex';
+        document.querySelector('.hero').style.display = 'flex';
+        document.querySelectorAll('.section').forEach(s => s.style.display = 'block');
+        document.querySelector('.stats-section').style.display = 'block';
+        document.querySelector('.footer').style.display = 'block';
+        document.querySelector('.floating-btn').style.display = 'flex';
+        showToast('লগআউট হয়েছে', 'success');
+    });
+    
+    auth.onAuthStateChanged((user) => {
+        if (user) {
+            document.getElementById('adminLoginModal').classList.remove('show');
+            document.getElementById('adminPanel').style.display = 'block';
+            document.querySelector('.navbar').style.display = 'none';
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.querySelector('.stats-section').style.display = 'none';
+            document.querySelector('.footer').style.display = 'none';
+            document.querySelector('.floating-btn').style.display = 'none';
+            loadAdminPending();
+            loadAdminApproved();
+            loadAdminMembers();
+            loadAdminFinance();
+            loadAdminEvents();
+        }
+    });
+    
+    // ========== MODAL CONTROLS ==========
+    const donationModal = document.getElementById('donationModal');
+    document.getElementById('heroDonateBtn')?.addEventListener('click', () => donationModal.classList.add('show'));
+    document.getElementById('donationRequestBtn')?.addEventListener('click', () => donationModal.classList.add('show'));
+    document.getElementById('floatingDonateBtn')?.addEventListener('click', () => donationModal.classList.add('show'));
+    document.getElementById('closeDonationModal')?.addEventListener('click', () => donationModal.classList.remove('show'));
+    
+    const adminLoginModal = document.getElementById('adminLoginModal');
+    document.getElementById('adminLoginBtn')?.addEventListener('click', () => adminLoginModal.classList.add('show'));
+    document.getElementById('closeAdminModal')?.addEventListener('click', () => adminLoginModal.classList.remove('show'));
+    
+    const manualModal = document.getElementById('manualDonationModal');
+    document.getElementById('openManualDonationBtn')?.addEventListener('click', () => manualModal.classList.add('show'));
+    document.getElementById('closeManualModal')?.addEventListener('click', () => manualModal.classList.remove('show'));
+    
+    const memberModal = document.getElementById('manualMemberModal');
+    document.getElementById('openManualMemberBtn')?.addEventListener('click', () => memberModal.classList.add('show'));
+    document.getElementById('openManualMemberBtn2')?.addEventListener('click', () => memberModal.classList.add('show'));
+    document.getElementById('closeMemberModal')?.addEventListener('click', () => memberModal.classList.remove('show'));
+    
+    window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) e.target.classList.remove('show');
+    });
+    
+    // Tab switching
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.admin-tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(btn.dataset.tab + 'Tab').classList.add('active');
+        });
+    });
+    
+    // Mobile menu
+    document.getElementById('mobileToggle')?.addEventListener('click', () => {
+        document.getElementById('navMenu').classList.toggle('show');
+    });
+    
+    // Initial Load
+    loadPublicStats();
+    loadPublicMembers();
+    loadEvents();
+    loadFinance();
+    loadSettings();
+</script>
+</body>
+</html>
