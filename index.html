@@ -209,15 +209,26 @@
             transition: 0.3s;
             text-align: center;
         }
-        .member-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .member-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }.member-card {
+    padding-top: 2rem;
+}
         .member-photo {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: block;
+    border: 4px solid var(--primary);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+}
         }
         .member-info { padding: 1.5rem; }
-        .member-info h3 { color: var(--primary-dark); margin-bottom: 0.5rem; }
+        .member-info h3 {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+}
         .member-info p { color: var(--gray); margin-bottom: 0.3rem; }
         .member-badge {
             display: inline-block;
@@ -394,27 +405,59 @@
             margin-top: 2rem;
             border-top: 1px solid rgba(255,255,255,0.1);
         }
+        .copyright a {
+    color: #1877f2;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.copyright a:hover {
+    text-decoration: underline;
+}
         
-        /* Floating Button */
-        .floating-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: linear-gradient(135deg, var(--accent), #c0392b);
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: var(--shadow-lg);
-            z-index: 999;
-            border: none;
-        }
-        .floating-btn:hover { transform: scale(1.1); }
-        
+     /* Floating Button */
+.floating-btn {
+    position: fixed;
+    bottom: 60px;
+    right: 30px;
+    background: linear-gradient(135deg, var(--accent), #c0392b);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+    border: none;
+    transition: transform 0.2s ease;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+}
+
+/* মোবাইলের জন্য */
+@media (max-width: 768px) {
+    .floating-btn {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 15px;
+    }
+}
+
+/* খুব ছোট স্ক্রিনের জন্য */
+@media (max-width: 480px) {
+    .floating-btn {
+        width: 45px;
+        height: 45px;
+        bottom: 60px;
+        right: 10px;
+    }
+}
         /* Toast */
         .toast {
             position: fixed;
@@ -543,7 +586,7 @@
         <div style="max-width: 500px; margin: 0 auto; background: white; padding: 2rem; border-radius: 20px; text-align: center;">
             <i class="fas fa-mobile-alt" style="font-size: 3rem; color: var(--primary);"></i>
             <h3 style="margin: 1rem 0;">বিকাশ / নগদ / রকেট</h3>
-            <p style="font-size: 1.3rem; font-weight: bold; color: var(--primary);">019XXXXXXXXX</p>
+            <p style="font-size: 1.3rem; font-weight: bold; color: var(--primary);">01612249084</p>
             <button class="btn btn-primary" id="donationRequestBtn" style="margin-top: 1rem;">অনুদান অনুরোধ জমা দিন</button>
         </div>
     </div>
@@ -645,11 +688,36 @@
 <!-- Footer -->
 <footer class="footer">
     <div class="footer-grid">
-        <div class="footer-col"><h4>সনাতনী যুব সংঘ</h4><p>ধর্ম, সংস্কৃতি, মানবতা ও যুব নেতৃত্বের সমন্বয়ে গড়ে ওঠা একটি আধুনিক সংগঠন।</p></div>
-        <div class="footer-col"><h4>দ্রুত লিংক</h4><ul><li><a href="#about">আমাদের সম্পর্কে</a></li><li><a href="#donation">অনুদান</a></li><li><a href="#membership">সদস্য হোন</a></li></ul></div>
-        <div class="footer-col"><h4>যোগাযোগ</h4><p id="footerPhone">+880 1XXX XXXXXX</p><p id="footerEmail">info@sanatani.org</p></div>
+        <div class="footer-col">
+            <h4>সনাতনী যুব সংঘ</h4>
+            <p>ধর্ম, সংস্কৃতি, মানবতা ও যুব নেতৃত্বের সমন্বয়ে গড়ে ওঠা একটি আধুনিক সংগঠন।</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>দ্রুত লিংক</h4>
+            <ul>
+                <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                <li><a href="#donation">অনুদান</a></li>
+                <li><a href="#membership">সদস্য হোন</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>যোগাযোগ</h4>
+            <p id="footerPhone">+880 1XXX XXXXXX</p>
+            <p id="footerEmail">info@sanatani.org</p>
+        </div>
     </div>
-    <div class="copyright"><p>© ২০২৫ সনাতনী যুব সংঘ | Developed by Parvez Ahmed</p></div>
+
+    <div class="copyright">
+        <p>
+            © ২০২৫ সনাতনী যুব সংঘ | 
+            Developed by 
+            <a href="https://www.facebook.com/yourpage" target="_blank">
+                Tapos Kumar Ray
+            </a>
+        </p>
+    </div>
 </footer>
 
 <!-- Floating Button -->
@@ -658,14 +726,15 @@
 <!-- Donation Modal -->
 <div id="donationModal" class="modal">
     <div class="modal-content">
-        <div class="modal-header"><h3>অনুদান অনুরোধ</h3><button class="modal-close" id="closeDonationModal">&times;</button></div>
+        <div class="modal-header"><h3>অনুদান অনুরোধ</<h3>
+             01612249084 বিকাশ/নগদ এ সেন্ড মানি করে তারপরে ফর্ম পুরন করুন।</h3>><button class="modal-close" id="closeDonationModal">&times;</button></div>
         <div class="modal-body">
             <form id="donationForm">
                 <div class="form-group"><input type="text" id="donorName" class="form-control" placeholder="আপনার নাম" required></div>
                 <div class="form-group"><input type="number" id="donorAmount" class="form-control" placeholder="পরিমাণ (টাকা)" required></div>
                 <div class="form-group"><input type="text" id="donorMobile" class="form-control" placeholder="মোবাইল নম্বর" required></div>
-                <div class="form-group"><select id="donorMethod" class="form-control"><option>bKash</option><option>Nagad</option><option>Rocket</option></select></div>
-                <div class="form-group"><input type="text" id="donorTxnId" class="form-control" placeholder="লেনদেন আইডি (ঐচ্ছিক)"></div>
+                <div class="form-group"><select id="donorMethod" class="form-control"><option>bKash</option><option>Nagad</option></select></div>
+                <div class="form-group"><input type="text" id="donorTxnId" class="form-control" placeholder="লেনদেন আইডি (ট্রানজেকশন আইডি )"></div>
                 <button type="submit" class="btn btn-primary" style="width: 100%;">অনুরোধ জমা দিন</button>
             </form>
         </div>
@@ -681,7 +750,7 @@
                 <div class="form-group"><input type="text" id="manualName" class="form-control" placeholder="দাতার নাম" required></div>
                 <div class="form-group"><input type="number" id="manualAmount" class="form-control" placeholder="পরিমাণ (টাকা)" required></div>
                 <div class="form-group"><input type="text" id="manualMobile" class="form-control" placeholder="মোবাইল নম্বর" required></div>
-                <div class="form-group"><select id="manualMethod" class="form-control"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Cash</option><option>Bank</option></select></div>
+                <div class="form-group"><select id="manualMethod" class="form-control"><option>bKash</option><option>Nagad</option></select></div>
                 <div class="form-group"><input type="text" id="manualRef" class="form-control" placeholder="রেফারেন্স (ঐচ্ছিক)"></div>
                 <button type="submit" class="btn btn-success" style="width: 100%;"><i class="fas fa-save"></i> ডোনেশন সংরক্ষণ করুন</button>
             </form>
@@ -709,7 +778,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>প্রোফাইল ছবি URL (ঐচ্ছিক)</label>
+                    <label>প্রোফাইল ছবি URL </label>
                     <input type="url" id="manualMemPhoto" class="form-control" placeholder="https://example.com/photo.jpg">
                 </div>
                 <button type="submit" class="btn btn-success" style="width: 100%;"><i class="fas fa-save"></i> সদস্য সংরক্ষণ করুন</button>
@@ -1336,9 +1405,28 @@
     });
     
     // Mobile menu
-    document.getElementById('mobileToggle')?.addEventListener('click', () => {
-        document.getElementById('navMenu').classList.toggle('show');
+   const menu = document.getElementById('navMenu');
+const toggle = document.getElementById('mobileToggle');
+
+// toggle open/close
+toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.classList.toggle('show');
+});
+
+// nav link click করলে বন্ধ হবে (SINGLE EVENT ONLY)
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        menu.classList.remove('show');
     });
+});
+
+// বাইরে ক্লিক করলে বন্ধ
+document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+        menu.classList.remove('show');
+    }
+});
     
     // Initial Load
     loadPublicStats();
